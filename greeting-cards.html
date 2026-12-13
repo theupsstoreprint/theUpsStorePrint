@@ -8,15 +8,74 @@
 
   <meta
     name="description"
-    content="Funny greeting cards for birthdays, Christmas, get well wishes, new babies and weddings. Browse online and order at The UPS Store Butler Crossing."
+    content="Browse funny birthday, Christmas, get well, new baby and wedding greeting cards. Order in store at Butler Crossing."
   >
 
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 
+  <style>
+    /* Display images already include the front and inside. */
+
+    .greeting-page .gc-image {
+      padding: 0;
+      background: #f3eee8;
+    }
+
+    .greeting-page .gc-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;
+    }
+
+    .greeting-page .gc-image span {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 13px;
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .greeting-page .gc-hero-art {
+      height: auto;
+      aspect-ratio: 3 / 2;
+      background: #f3eee8;
+    }
+
+    .greeting-page .gc-hero-art::before {
+      display: none;
+    }
+
+    .greeting-page .gc-hero-art img {
+      position: static;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: contain;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .greeting-page #gc-dialog {
+      width: min(1100px, 94vw);
+    }
+
+    .greeting-page .gc-display-preview {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 22px;
+      background: #f3eee8;
+    }
+  </style>
 </head>
 
 <body class="collection-page greeting-page">
 
+  <!-- Navigation -->
   <header class="site-header">
     <a class="brand" href="index.html">
       THE UPS STORE PRINT
@@ -40,7 +99,9 @@
     >
       <a href="index.html">Home</a>
       <a href="wedding.html">Wedding</a>
-      <a href="baby-shower.html">Baby Shower &amp; Gender Reveal</a>
+      <a href="baby-shower.html">
+        Baby Shower &amp; Gender Reveal
+      </a>
       <a href="birthday.html">Birthday</a>
       <a href="sweet-16.html">Sweet 16</a>
       <a href="sympathy.html">Sympathy</a>
@@ -77,24 +138,11 @@
 
       <div class="gc-hero-art">
         <img
-          src="images/greeting-cards/GC-WD03-front.png"
-          alt="You found your weirdo wedding card"
-          width="1000"
-          height="1400"
-        >
-
-        <img
-          src="images/greeting-cards/GC-BD03-front.png"
-          alt="Just stopping by birthday card"
-          width="1000"
-          height="1400"
-        >
-
-        <img
-          src="images/greeting-cards/GC-CH01-front.png"
-          alt="The tree fainted Christmas card"
-          width="1000"
-          height="1400"
+          src="images/greeting-cards/Birthday/GC-BD03-display.png"
+          alt="Grim Reaper birthday card showing the front and open inside"
+          width="1536"
+          height="1024"
+          fetchpriority="high"
         >
       </div>
     </section>
@@ -105,16 +153,12 @@
       <div class="gc-section-head">
         <div>
           <p class="eyebrow">Find their kind of funny</p>
-
-          <h2 id="gc-heading">
-            A card for every character.
-          </h2>
+          <h2 id="gc-heading">A card for every character.</h2>
         </div>
 
         <p id="gc-count" role="status">30 designs</p>
       </div>
 
-      <!-- Occasion filters -->
       <div class="gc-filters" aria-label="Filter cards by occasion">
         <button
           class="gc-filter"
@@ -171,589 +215,15 @@
         </button>
       </div>
 
-      <div class="gc-grid">
-
-        <!-- BIRTHDAY -->
-
-        <article class="gc-card" data-category="Birthday">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="0"
-            aria-label="Preview Magnificent Little Disaster, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-BD01-front.png"
-              alt="Happy Birthday, you magnificent little disaster raccoon card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Birthday · GC-BD01</p>
-          <h2>Magnificent Little Disaster</h2>
-        </article>
-
-        <article class="gc-card" data-category="Birthday">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="1"
-            aria-label="Preview I Ate It, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-BD02-front.png"
-              alt="Golden retriever birthday card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Birthday · GC-BD02</p>
-          <h2>I Ate It</h2>
-        </article>
-
-        <article class="gc-card" data-category="Birthday">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="2"
-            aria-label="Preview Off the Clock, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-BD03-front.png"
-              alt="Grim Reaper just stopping by birthday card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Birthday · GC-BD03</p>
-          <h2>Off the Clock</h2>
-        </article>
-
-        <article class="gc-card" data-category="Birthday">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="3"
-            aria-label="Preview Another Year Older, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-BD04-front.png"
-              alt="Grumpy orange cat another year older birthday card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Birthday · GC-BD04</p>
-          <h2>Another Year Older</h2>
-        </article>
-
-        <article class="gc-card" data-category="Birthday">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="4"
-            aria-label="Preview Too Many Candles, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-BD05-front.png"
-              alt="Birthday cake with too many candles"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Birthday · GC-BD05</p>
-          <h2>Too Many Candles</h2>
-        </article>
-
-        <article class="gc-card" data-category="Birthday">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="5"
-            aria-label="Preview You're Vintage, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-BD06-front.png"
-              alt="Vintage red car birthday card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Birthday · GC-BD06</p>
-          <h2>You’re Vintage</h2>
-        </article>
-
-        <!-- CHRISTMAS -->
-
-        <article class="gc-card" data-category="Christmas">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="6"
-            aria-label="Preview The Tree Fainted, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-CH01-front.png"
-              alt="Grumpy cat beside a fallen Christmas tree"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Christmas · GC-CH01</p>
-          <h2>The Tree Fainted</h2>
-        </article>
-
-        <article class="gc-card" data-category="Christmas">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="7"
-            aria-label="Preview I Believe in Santa, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-CH02-front.png"
-              alt="Golden retriever with Santa's empty cookie plate"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Christmas · GC-CH02</p>
-          <h2>I Believe in Santa</h2>
-        </article>
-
-        <article class="gc-card" data-category="Christmas">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="8"
-            aria-label="Preview Merry Crisis, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-CH03-front.png"
-              alt="Frazzled raccoon tangled in Christmas lights"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Christmas · GC-CH03</p>
-          <h2>Merry Crisis</h2>
-        </article>
-
-        <article class="gc-card" data-category="Christmas">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="9"
-            aria-label="Preview Silent Night, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-CH04-front.png"
-              alt="Howling huskies Silent Night Christmas card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Christmas · GC-CH04</p>
-          <h2>Silent Night?</h2>
-        </article>
-
-        <article class="gc-card" data-category="Christmas">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="10"
-            aria-label="Preview Some Assembly Required, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-CH05-front.png"
-              alt="Confused penguin assembling a snowman"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Christmas · GC-CH05</p>
-          <h2>Some Assembly Required</h2>
-        </article>
-
-        <article class="gc-card" data-category="Christmas">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="11"
-            aria-label="Preview Oh Snap, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-CH06-front.png"
-              alt="Shocked gingerbread man with a broken leg"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Christmas · GC-CH06</p>
-          <h2>Oh, Snap!</h2>
-        </article>
-
-        <!-- GET WELL -->
-
-        <article class="gc-card" data-category="Get Well">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="12"
-            aria-label="Preview Please Hurry, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-GW01-front.png"
-              alt="Overwhelmed raccoon get well soon card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Get Well · GC-GW01</p>
-          <h2>Please Hurry</h2>
-        </article>
-
-        <article class="gc-card" data-category="Get Well">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="13"
-            aria-label="Preview This Is Awkward, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-GW02-front.png"
-              alt="Worried hen holding a bowl of soup"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Get Well · GC-GW02</p>
-          <h2>This Is Awkward</h2>
-        </article>
-
-        <article class="gc-card" data-category="Get Well">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="14"
-            aria-label="Preview Just a Visit, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-GW03-front.png"
-              alt="Grim Reaper visiting with flowers"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Get Well · GC-GW03</p>
-          <h2>Just a Visit</h2>
-        </article>
-
-        <article class="gc-card" data-category="Get Well">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="15"
-            aria-label="Preview Things Could Be Worse, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-GW04-front.png"
-              alt="Grumpy orange cat with a pink paw bandage"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Get Well · GC-GW04</p>
-          <h2>Things Could Be Worse</h2>
-        </article>
-
-        <article class="gc-card" data-category="Get Well">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="16"
-            aria-label="Preview Turn Yourself Off and On, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-GW05-front.png"
-              alt="Sleepy possum beside spilled coffee"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Get Well · GC-GW05</p>
-          <h2>Turn Yourself Off and On</h2>
-        </article>
-
-        <article class="gc-card" data-category="Get Well">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="17"
-            aria-label="Preview A Little Horse, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-GW06-front.png"
-              alt="Little horse wearing a scarf get well card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Get Well · GC-GW06</p>
-          <h2>A Little Horse</h2>
-        </article>
-
-        <!-- NEW BABY -->
-
-        <article class="gc-card" data-category="New Baby">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="18"
-            aria-label="Preview Sleep When the Baby Sleeps, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-NB01-front.png"
-              alt="Sleepy mama owl holding her baby"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">New Baby · GC-NB01</p>
-          <h2>Sleep When the Baby Sleeps</h2>
-        </article>
-
-        <article class="gc-card" data-category="New Baby">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="19"
-            aria-label="Preview Your New Alarm Clock, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-NB02-front.png"
-              alt="Panda parents with their new baby"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">New Baby · GC-NB02</p>
-          <h2>Your New Alarm Clock</h2>
-        </article>
-
-        <article class="gc-card" data-category="New Baby">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="20"
-            aria-label="Preview Under New Management, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-NB03-front.png"
-              alt="Baby boss under new management card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">New Baby · GC-NB03</p>
-          <h2>Under New Management</h2>
-        </article>
-
-        <article class="gc-card" data-category="New Baby">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="21"
-            aria-label="Preview No Returns No Exchanges, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-NB04-front.png"
-              alt="Stork delivering a baby with no returns or exchanges"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">New Baby · GC-NB04</p>
-          <h2>No Returns. No Exchanges.</h2>
-        </article>
-
-        <article class="gc-card" data-category="New Baby">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="22"
-            aria-label="Preview You Made a Tiny Human, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-NB05-front.png"
-              alt="Curious aliens welcoming a tiny human"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">New Baby · GC-NB05</p>
-          <h2>You Made a Tiny Human</h2>
-        </article>
-
-        <article class="gc-card" data-category="New Baby">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="23"
-            aria-label="Preview Well That Escalated Quickly, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-NB06-front.png"
-              alt="Rabbit parents surrounded by baby bunnies"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">New Baby · GC-NB06</p>
-          <h2>Well, That Escalated Quickly</h2>
-        </article>
-
-        <!-- WEDDING -->
-
-        <article class="gc-card" data-category="Wedding">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="24"
-            aria-label="Preview Till Death Do You Part, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-WD01-front.png"
-              alt="Grim Reaper with a wedding bouquet"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Wedding · GC-WD01</p>
-          <h2>Till Death Do You Part</h2>
-        </article>
-
-        <article class="gc-card" data-category="Wedding">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="25"
-            aria-label="Preview Now What's for Dinner, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-WD02-front.png"
-              alt="Newlywed raccoons wondering what's for dinner"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Wedding · GC-WD02</p>
-          <h2>Now What’s for Dinner?</h2>
-        </article>
-
-        <article class="gc-card" data-category="Wedding">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="26"
-            aria-label="Preview You Found Your Weirdo, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-WD03-front.png"
-              alt="Funny newlywed alpacas wedding card"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Wedding · GC-WD03</p>
-          <h2>You Found Your Weirdo</h2>
-        </article>
-
-        <article class="gc-card" data-category="Wedding">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="27"
-            aria-label="Preview Your Permanent Roommate, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-WD04-front.png"
-              alt="Cat newlyweds sharing a bed"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Wedding · GC-WD04</p>
-          <h2>Your Permanent Roommate</h2>
-        </article>
-
-        <article class="gc-card" data-category="Wedding">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="28"
-            aria-label="Preview Love Is Blind, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-WD05-front.png"
-              alt="Newlywed moles wearing sunglasses"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Wedding · GC-WD05</p>
-          <h2>Love Is Blind</h2>
-        </article>
-
-        <article class="gc-card" data-category="Wedding">
-          <button
-            class="gc-image"
-            type="button"
-            data-open="29"
-            aria-label="Preview Otterly Ridiculous, front and inside"
-          >
-            <img
-              src="images/greeting-cards/GC-WD06-front.png"
-              alt="Newlywed otters floating together"
-              loading="lazy"
-            >
-            <span>View front &amp; inside ↗</span>
-          </button>
-
-          <p class="gc-code">Wedding · GC-WD06</p>
-          <h2>Otterly Ridiculous</h2>
-        </article>
-
-      </div>
+      <!-- Cards are populated by the script below. -->
+      <div class="gc-grid" id="gc-grid"></div>
+
+      <noscript>
+        <p>
+          Please enable JavaScript to browse the greeting card
+          collection, or visit our store to see the designs.
+        </p>
+      </noscript>
     </section>
 
     <!-- Ordering -->
@@ -761,9 +231,7 @@
       <div>
         <p class="eyebrow">Browse online · Order in store</p>
 
-        <h2 id="order-title">
-          Found the perfect punchline?
-        </h2>
+        <h2 id="order-title">Found the perfect punchline?</h2>
 
         <p>
           Save the design number or take a screenshot,
@@ -781,13 +249,10 @@
 
   <footer class="gc-footer">
     <span>BannersAndInvites · BUTLER CROSSING</span>
-
-    <a href="index.html#visit">
-      Store details &amp; hours
-    </a>
+    <a href="index.html#visit">Store details &amp; hours</a>
   </footer>
 
-  <!-- Front and inside preview -->
+  <!-- Enlarged display -->
   <dialog id="gc-dialog" aria-labelledby="gc-dialog-title">
     <button
       class="gc-close"
@@ -798,20 +263,13 @@
     </button>
 
     <p class="gc-code" id="gc-dialog-code"></p>
-
     <h2 id="gc-dialog-title"></h2>
 
-    <div class="gc-preview">
-      <figure>
-        <figcaption>Front</figcaption>
-        <img id="gc-front" alt="">
-      </figure>
-
-      <figure>
-        <figcaption>Inside</figcaption>
-        <img id="gc-inside" alt="">
-      </figure>
-    </div>
+    <img
+      class="gc-display-preview"
+      id="gc-display-preview"
+      alt=""
+    >
 
     <p>
       Save this design number and bring it in store to order.
@@ -822,8 +280,206 @@
     </a>
   </dialog>
 
+  <!-- Existing shared navigation script -->
   <script src="script.js?v=6"></script>
-  <script src="greeting-cards.js"></script>
+
+  <!-- Greeting card collection and previews -->
+  <script>
+    (() => {
+      const collections = [
+        {
+          category: "Birthday",
+          folder: "Birthday",
+          prefix: "BD",
+          titles: [
+            "Magnificent Little Disaster",
+            "I Ate It",
+            "Off the Clock",
+            "Another Year Older",
+            "Too Many Candles",
+            "You’re Vintage"
+          ]
+        },
+        {
+          category: "Christmas",
+          folder: "Christmas",
+          prefix: "CH",
+          titles: [
+            "The Tree Fainted",
+            "I Believe in Santa",
+            "Merry Crisis",
+            "Silent Night?",
+            "Some Assembly Required",
+            "Oh, Snap!"
+          ]
+        },
+        {
+          category: "Get Well",
+          folder: "Get-Well",
+          prefix: "GW",
+          titles: [
+            "Please Hurry",
+            "This Is Awkward",
+            "Just a Visit",
+            "Things Could Be Worse",
+            "Turn Yourself Off and On",
+            "A Little Horse"
+          ]
+        },
+        {
+          category: "New Baby",
+          folder: "New-Baby",
+          prefix: "NB",
+          titles: [
+            "Sleep When the Baby Sleeps",
+            "Your New Alarm Clock",
+            "Under New Management",
+            "No Returns. No Exchanges.",
+            "You Made a Tiny Human",
+            "Well, That Escalated Quickly"
+          ]
+        },
+        {
+          category: "Wedding",
+          folder: "Wedding",
+          prefix: "WD",
+          titles: [
+            "Till Death Do You Part",
+            "Now What’s for Dinner?",
+            "You Found Your Weirdo",
+            "Your Permanent Roommate",
+            "Love Is Blind",
+            "Otterly Ridiculous"
+          ]
+        }
+      ];
+
+      const grid = document.getElementById("gc-grid");
+      const count = document.getElementById("gc-count");
+      const dialog = document.getElementById("gc-dialog");
+      const preview = document.getElementById("gc-display-preview");
+      const previewTitle = document.getElementById("gc-dialog-title");
+      const previewCode = document.getElementById("gc-dialog-code");
+      const closeButton = dialog.querySelector(".gc-close");
+      const filters = [...document.querySelectorAll(".gc-filter")];
+
+      const cards = [];
+      let opener = null;
+
+      collections.forEach(collection => {
+        collection.titles.forEach((title, index) => {
+          const number = String(index + 1).padStart(2, "0");
+          const code = `GC-${collection.prefix}${number}`;
+          const imagePath =
+            `images/greeting-cards/${collection.folder}/${code}-display.png`;
+
+          const article = document.createElement("article");
+          article.className = "gc-card";
+          article.dataset.category = collection.category;
+
+          const button = document.createElement("button");
+          button.className = "gc-image";
+          button.type = "button";
+          button.setAttribute(
+            "aria-label",
+            `Enlarge ${title}, showing the card front and inside`
+          );
+
+          const image = document.createElement("img");
+          image.src = imagePath;
+          image.alt = `${title} — card front and open inside`;
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.width = 1536;
+          image.height = 1024;
+
+          const viewLabel = document.createElement("span");
+          viewLabel.textContent = "View card ↗";
+
+          const codeLabel = document.createElement("p");
+          codeLabel.className = "gc-code";
+          codeLabel.textContent = `${collection.category} · ${code}`;
+
+          const heading = document.createElement("h2");
+          heading.textContent = title;
+
+          button.append(image, viewLabel);
+          article.append(button, codeLabel, heading);
+          grid.append(article);
+          cards.push(article);
+
+          button.addEventListener("click", () => {
+            opener = button;
+
+            previewTitle.textContent = title;
+            previewCode.textContent =
+              `${collection.category} · ${code}`;
+
+            preview.src = imagePath;
+            preview.alt =
+              `${title} — enlarged view of the card front and open inside`;
+
+            dialog.showModal();
+            dialog.scrollTop = 0;
+          });
+        });
+      });
+
+      count.textContent = `${cards.length} designs`;
+
+      filters.forEach(button => {
+        button.addEventListener("click", () => {
+          const selected = button.dataset.category;
+          let visibleCount = 0;
+
+          filters.forEach(filter => {
+            filter.setAttribute(
+              "aria-pressed",
+              String(filter === button)
+            );
+          });
+
+          cards.forEach(card => {
+            const matches =
+              selected === "All" ||
+              card.dataset.category === selected;
+
+            card.hidden = !matches;
+
+            if (matches) {
+              visibleCount++;
+            }
+          });
+
+          count.textContent = `${visibleCount} designs`;
+        });
+      });
+
+      closeButton.addEventListener("click", () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener("click", event => {
+        if (event.target !== dialog) return;
+
+        const bounds = dialog.getBoundingClientRect();
+
+        const outside =
+          event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom;
+
+        if (outside) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener("close", () => {
+        opener?.focus();
+      });
+    })();
+  </script>
 
 </body>
 </html>
