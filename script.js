@@ -80,3 +80,114 @@
     setupNavigation();
   }
 })();
+/* Greeting card hero slideshow */
+(() => {
+  function setupGreetingSlideshow() {
+    const slideshow = document.querySelector(".gc-slideshow");
+
+    if (!slideshow) return;
+
+    const slides = [...slideshow.querySelectorAll(".gc-slide")];
+    const dots = [...slideshow.querySelectorAll(".gc-slide-dots button")];
+    const toggle = slideshow.querySelector(".gc-slide-toggle");
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let current = 0;
+    let timer = null;
+    let paused = reducedMotion.matches;
+    let hovered = false;
+    let focused = false;
+
+    function showSlide(index) {
+      current = index;
+
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === current;
+
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+
+      dots.forEach((dot, dotIndex) => {
+        if (dotIndex === current) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function updatePlayback() {
+      window.clearInterval(timer);
+      timer = null;
+
+      toggle.textContent = paused ? "Play" : "Pause";
+      toggle.setAttribute(
+        "aria-label",
+        paused ? "Play slideshow" : "Pause slideshow"
+      );
+
+      if (paused || hovered || focused || document.hidden) return;
+
+      timer = window.setInterval(() => {
+        showSlide((current + 1) % slides.length);
+      }, 4500);
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        updatePlayback();
+      });
+    });
+
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      updatePlayback();
+    });
+
+    slideshow.addEventListener("mouseenter", () => {
+      hovered = true;
+      updatePlayback();
+    });
+
+    slideshow.addEventListener("mouseleave", () => {
+      hovered = false;
+      updatePlayback();
+    });
+
+    slideshow.addEventListener("focusin", () => {
+      focused = true;
+      updatePlayback();
+    });
+
+    slideshow.addEventListener("focusout", event => {
+      if (!slideshow.contains(event.relatedTarget)) {
+        focused = false;
+        updatePlayback();
+      }
+    });
+
+    document.addEventListener("visibilitychange", updatePlayback);
+
+    reducedMotion.addEventListener("change", event => {
+      paused = event.matches;
+      updatePlayback();
+    });
+
+    showSlide(0);
+    updatePlayback();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      setupGreetingSlideshow,
+      { once: true }
+    );
+  } else {
+    setupGreetingSlideshow();
+  }
+})();
