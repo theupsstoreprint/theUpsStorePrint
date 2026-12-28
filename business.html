@@ -17,17 +17,26 @@
 
     <!-- NAVIGATION -->
 
-    <header class="business-header">
-        <a href="index.html" class="business-logo">
-            <img src="images/logo.png" alt="The UPS Store">
-        </a>
+   <header class="site-header">
 
-        <nav class="business-nav">
-            <a href="index.html">Home</a>
-            <a href="#business-collections">Collections</a>
-            <a href="#business-process">How It Works</a>
-        </nav>
-    </header>
+    <a href="index.html" class="brand">
+        THE UPS STORE
+        <small>CUSTOM PRINT SOLUTIONS</small>
+    </a>
+
+    <button class="nav-toggle"
+            aria-expanded="false"
+            aria-controls="site-navigation">
+        Menu
+    </button>
+
+    <nav class="site-nav" id="site-navigation">
+        <a href="index.html">Home</a>
+        <a href="celebrations.html">Celebrations &amp; Events</a>
+        <a href="business.html" aria-current="page">Business Printing</a>
+    </nav>
+
+</header>
 
     <!-- HERO -->
 
@@ -282,6 +291,17 @@
         <a href="index.html">Return to Main Catalog</a>
 
     </footer>
+<script>
+    const header = document.querySelector('.site-header');
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.site-nav');
 
+    header.classList.add('nav-ready');
+
+    toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+</script>
 </body>
 </html>
