@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loyalty & Appointment Cards | The UPS Store</title>
+    <link rel="stylesheet" href="style.css?v=30">
+</head>
+
+<body class="collection-page">
+
+<header class="site-header">
+    <a href="index.html" class="brand">
+        THE UPS STORE
+        <small>CUSTOM PRINT SOLUTIONS</small>
+    </a>
+
+    <button class="nav-toggle" type="button"
+            aria-expanded="false"
+            aria-controls="site-navigation">
+        Menu
+    </button>
+
+    <nav class="site-nav" id="site-navigation">
+        <a href="index.html">Home</a>
+        <a href="celebrations.html">Celebrations &amp; Events</a>
+        <a href="business.html" aria-current="page">Business Printing</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="intro">
+        <div>
+            <a href="business.html" class="eyebrow">
+                ← Business Printing
+            </a>
+
+            <h1>Loyalty &amp; Appointment Cards</h1>
+
+            <p>Reward loyal customers and keep appointments organized with cards personalized for your business.</p>
+        </div>
+
+        <div class="count" id="design-count"></div>
+    </section>
+
+    <div class="toolbar" aria-label="Filter designs">
+        <button type="button" class="filter active"
+                data-filter="all" aria-pressed="true">All Designs</button>
+        <button type="button" class="filter"
+                data-filter="LC" aria-pressed="false">Loyalty Cards</button>
+        <button type="button" class="filter"
+                data-filter="AC" aria-pressed="false">Appointment Cards</button>
+    </div>
+
+    <div class="grid" id="design-grid"></div>
+
+    <section class="order">
+        <div>
+            <div class="eyebrow">Make it yours</div>
+            <h2>Designed for your business.</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <b>01 / CHOOSE</b>
+                <h3>Find your favorite</h3>
+                <p>Select a design and note its design number.</p>
+            </div>
+
+            <div class="step">
+                <b>02 / PERSONALIZE</b>
+                <h3>Customize your cards</h3>
+                <p>Add your logo, colors, rewards or appointment details.</p>
+            </div>
+
+            <div class="step">
+                <b>03 / PRINT</b>
+                <h3>Visit us in store</h3>
+                <p>Discuss quantities and printing options with our team.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<dialog id="design-modal">
+    <div class="modal-head">
+        <span class="eyebrow" id="modal-category"></span>
+        <button class="close" type="button" aria-label="Close preview">
+            &times;
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <img id="modal-image" alt="">
+
+        <div class="modal-info">
+            <div class="code" id="modal-code"></div>
+            <h2 id="modal-title"></h2>
+            <p id="modal-description"></p>
+
+            <div class="badge">Customizable Design</div>
+
+            <h3>Product Details</h3>
+            <ul>
+                <li>Standard size: 3.5 × 2 inches</li>
+                <li>Custom business name, logo and colors</li>
+                <li id="modal-feature"></li>
+                <li>Ask about writable paper stock</li>
+            </ul>
+
+            <h3>Pricing</h3>
+            <p>Contact us for pricing based on quantity and paper stock.</p>
+        </div>
+    </div>
+</dialog>
+
+<footer>
+    <span>THE UPS STORE / BUSINESS PRINTING</span>
+    <span>Butler, PA</span>
+</footer>
+
+<script>
+
+    /* MOBILE NAVIGATION */
+
+    const header = document.querySelector('.site-header');
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.site-nav');
+
+    header.classList.add('nav-ready');
+
+    toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open);
+    });
+
+    /* ADD NEW DESIGNS HERE */
+
+    const designs = [
+    ['LC-01', 'Coffee Rewards', 'Warm coffee tones and elegant loyalty rewards.'],
+    ['LC-02', 'Sweet Treats', 'A charming rewards card for bakeries.'],
+    ['LC-03', 'Restaurant Rewards', 'Rich red and gold restaurant styling.'],
+    ['LC-04', 'Sweet Scoops', 'Playful colors for ice cream shops.'],
+    ['LC-05', 'Paws & Polish', 'Playful purple rewards cards for pet groomers.'],
+    ['LC-06', 'Clearwater', 'Bold blue loyalty rewards for car washes.'],
+    ['LC-07', 'The Willow Edit', 'Elegant blush and ivory boutique rewards.'],
+
+    ['AC-01', 'Salon Elegance', 'Sophisticated appointment reminders for salons.'],
+    ['AC-02', 'Dental Care', 'Clean and professional dental appointment cards.'],
+    ['AC-03', 'Medical Care', 'Simple and organized patient appointment reminders.'],
+    ['AC-04', 'Classic Barber', 'Traditional barber shop styling.'],
+    ['AC-05', 'Foundry Auto', 'Bold industrial styling for auto repair shops.'],
+    ['AC-06', 'Gloss & Grace', 'Luxurious burgundy and blush nail salon styling.'],
+    ['AC-07', 'Paws & Polish', 'Purple appointment reminders for pet groomers.'],
+    ['AC-08', 'The Dapper Pooch', 'Charming forest green and gold grooming appointment cards.']
+].map(([code, title, description]) => ({
+    code,
+    title,
+    description,
+    category: code.slice(0, 2),
+    image: `images/business/loyalty-cards/${code.replace('-', '')}.png`
+}));
+
+    const grid = document.getElementById('design-grid');
+    const modal = document.getElementById('design-modal');
+    const filters = document.querySelectorAll('.filter');
+
+    function renderDesigns(category = 'all') {
+
+        const visible = designs.filter(design =>
+            category === 'all' || design.category === category
+        );
+
+        document.getElementById('design-count').textContent =
+            visible.length + ' designs';
+
+        grid.innerHTML = visible.map(design => `
+            <article class="card">
+                <button class="image-button" type="button"
+                        data-code="${design.code}">
+                    <img src="${design.image}"
+                         alt="${design.title}"
+                         loading="lazy">
+                    <span class="zoom">+</span>
+                </button>
+
+                <div class="details">
+                    <div>
+                        <div class="code">${design.code}</div>
+                        <h2>${design.title}</h2>
+                        <p class="description">${design.description}</p>
+                    </div>
+
+                    <button class="view" type="button"
+                            data-code="${design.code}">
+                        View Design ↗
+                    </button>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    filters.forEach(button => {
+        button.addEventListener('click', () => {
+            filters.forEach(filter => {
+                filter.classList.toggle('active', filter === button);
+                filter.setAttribute('aria-pressed', filter === button);
+            });
+
+            renderDesigns(button.dataset.filter);
+        });
+    });
+
+    grid.addEventListener('click', event => {
+
+        const button = event.target.closest('[data-code]');
+        if (!button) return;
+
+        const design = designs.find(item => item.code === button.dataset.code);
+        if (!design) return;
+
+        const loyalty = design.category === 'LC';
+
+        document.getElementById('modal-image').src = design.image;
+        document.getElementById('modal-image').alt = design.title;
+        document.getElementById('modal-code').textContent = design.code;
+        document.getElementById('modal-title').textContent = design.title;
+        document.getElementById('modal-description').textContent = design.description;
+
+        document.getElementById('modal-category').textContent =
+            loyalty ? 'Loyalty Cards' : 'Appointment Cards';
+
+        document.getElementById('modal-feature').textContent =
+            loyalty ? 'Customizable reward and stamp system'
+                    : 'Customizable appointment fields';
+
+        modal.showModal();
+    });
+
+    document.querySelector('.close').addEventListener('click', () => {
+        modal.close();
+    });
+
+    modal.addEventListener('click', event => {
+        if (event.target === modal) modal.close();
+    });
+
+    renderDesigns();
+
+</script>
+
+</body>
+</html>
