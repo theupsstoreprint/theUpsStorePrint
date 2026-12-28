@@ -181,37 +181,35 @@
 
         /* BUSINESS CARD DESIGNS */
 
-        const designs = [
-
-            {
-                code: 'BC-01',
-                title: 'Modern Professional',
-                image: 'images/business/business-card/BC01.png',
-                description: 'A clean and confident design for modern businesses.'
-            },
-
-            {
-                code: 'BC-02',
-                title: 'Elegant Minimalist',
-                image: 'images/business/business-card/BC02.png',
-                description: 'Refined typography with a sophisticated finish.'
-            },
-
-            {
-                code: 'BC-03',
-                title: 'Bold Identity',
-                image: 'images/business/business-card/BC03.png',
-                description: 'A distinctive look designed to make an impression.'
-            },
-
-            {
-                code: 'BC-04',
-                title: 'Contemporary Business',
-                image: 'images/business/business-card/BC04.png',
-                description: 'A versatile design personalized for your brand.'
-            }
-
-        ];
+     const designs = [
+    ['BC-01', 'Elegant Minimalist', 'Soft botanical accents and refined typography.'],
+    ['BC-02', 'Bold Identity', 'Energetic typography with bold orange accents.'],
+    ['BC-03', 'Modern Professional', 'A sophisticated navy and gold corporate design.'],
+    ['BC-04', 'Rustic Charm', 'Warm coffee tones with minimalist illustrations.'],
+    ['BC-05', 'Golden Prestige', 'Bold typography with sweeping golden accents.'],
+    ['BC-06', 'Bold Geometry', 'Clean geometric shapes with vibrant yellow accents.'],
+    ['BC-07', 'Midnight Floral', 'Deep navy with elegant gold floral outlines.'],
+    ['BC-08', 'Azure Watercolor', 'Expressive blue watercolor with gold details.'],
+    ['BC-09', 'Marble & Monogram', 'White marble and elegant gold initials.'],
+    ['BC-10', 'Corporate Horizon', 'Professional skyline graphics and flowing blue accents.'],
+    ['BC-11', 'Natural Greenery', 'Botanical illustrations with earthy green tones.'],
+    ['BC-12', 'Gilded Marble', 'Sophisticated white marble framed with gold accents.'],
+    ['BC-13', 'Evergreen', 'Fresh green graphics inspired by nature.'],
+    ['BC-14', 'Industrial Strength', 'Metal-inspired textures and mechanical graphics.'],
+    ['BC-15', 'Redline Automotive', 'Dynamic red accents with an industrial style.'],
+    ['BC-16', 'Corporate Architecture', 'Modern architectural imagery and professional blue tones.'],
+    ['BC-17', 'Magnolia Elegance', 'Rich plum tones with sophisticated floral details.'],
+    ['BC-18', 'Rustic Timber', 'Woodgrain textures and mountain-inspired graphics.'],
+    ['BC-19', 'Digital Innovation', 'Electric blue circuit patterns for technology businesses.'],
+    ['BC-20', 'Electric Blue', 'Striking cyan accents and a modern honeycomb pattern.'],
+    ['BC-21', 'Black & Gold Luxury', 'Elegant black textures with refined gold accents.'],
+    ['BC-22', 'Botanical Elegance', 'Soft watercolor greenery and delicate typography.']
+].map(([code, title, description]) => ({
+    code,
+    title,
+    description,
+    image: `images/business/business-card/BC0${Number(code.slice(3))}.png`
+}));
 
         const grid = document.getElementById('design-grid');
         const modal = document.getElementById('design-modal');
