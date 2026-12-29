@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Flyers | The UPS Store</title>
+
+    <link rel="stylesheet" href="style.css?v=30">
+</head>
+
+<body class="collection-page">
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <a href="index.html" class="brand">
+            THE UPS STORE
+            <small>CUSTOM PRINT SOLUTIONS</small>
+        </a>
+
+        <button class="nav-toggle"
+                aria-expanded="false"
+                aria-controls="site-navigation">
+            Menu
+        </button>
+
+        <nav class="site-nav" id="site-navigation">
+            <a href="index.html">Home</a>
+            <a href="celebrations.html">Celebrations &amp; Events</a>
+            <a href="business.html">Business Printing</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INTRO -->
+
+        <section class="intro">
+            <div>
+                <a href="business.html" class="eyebrow">
+                    ← Business Printing
+                </a>
+
+                <h1>Business Flyers</h1>
+
+                <p>
+                    Promote your services, attract new customers
+                    and make your business stand out with
+                    professionally designed flyers.
+                </p>
+            </div>
+
+            <div class="count" id="design-count"></div>
+        </section>
+
+        <!-- DESIGN COLLECTION -->
+
+        <div class="grid" id="design-grid"></div>
+
+        <!-- HOW TO ORDER -->
+
+        <section class="order">
+
+            <div>
+                <div class="eyebrow">Make it yours</div>
+                <h2>Found your design?</h2>
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <b>01 / CHOOSE</b>
+                    <h3>Find your favorite</h3>
+                    <p>Select a flyer design from our collection.</p>
+                </div>
+
+                <div class="step">
+                    <b>02 / PERSONALIZE</b>
+                    <h3>Make it your own</h3>
+                    <p>Customize with your logo, colors, photos and business information.</p>
+                </div>
+
+                <div class="step">
+                    <b>03 / PRINT</b>
+                    <h3>Visit us in store</h3>
+                    <p>Bring your design number to discuss printing options.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- DESIGN POPUP -->
+
+    <dialog id="design-modal">
+
+        <div class="modal-head">
+
+            <span class="eyebrow">Business Flyers</span>
+
+            <button class="close" aria-label="Close preview">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <img id="modal-image" alt="">
+
+            <div class="modal-info">
+
+                <div class="code" id="modal-code"></div>
+
+                <h2 id="modal-title"></h2>
+
+                <p id="modal-description"></p>
+
+                <div class="badge">
+                    Customizable Design
+                </div>
+
+                <h3>Product Details</h3>
+
+                <ul>
+                    <li>Standard size: 8.5 × 11 inches</li>
+                    <li>Single-sided or double-sided printing</li>
+                    <li>Custom logo, colors and business information</li>
+                    <li>Ask in store about paper and size options</li>
+                </ul>
+
+                <h3>Pricing</h3>
+
+                <p>
+                    Contact us for pricing based on quantity,
+                    paper stock and printing options.
+                </p>
+
+                <p>
+                    Bring your design number when visiting us in store.
+                </p>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <span>THE UPS STORE / BUSINESS PRINTING</span>
+        <span>Butler, PA</span>
+    </footer>
+
+    <script>
+
+        /* MOBILE NAVIGATION */
+
+        const header = document.querySelector('.site-header');
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.site-nav');
+
+        header.classList.add('nav-ready');
+
+        toggle.addEventListener('click', () => {
+            const open = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', open);
+        });
+
+        /* ADD NEW DESIGNS HERE */
+
+        const designs = [
+            ['FL-01', 'Home Improvement', 'Bold navy and gold styling for contractors and home service businesses.'],
+            ['FL-02', 'Restaurant', 'Rich burgundy tones and appetizing photography for restaurants.'],
+            ['FL-03', 'Spa & Wellness', 'Calming sage greenery and elegant wellness imagery.'],
+            ['FL-04', 'Real Estate', 'Professional architectural photography and refined blue accents.'],
+            ['FL-05', 'Fitness Studio', 'Energetic orange and charcoal styling for fitness businesses.'],
+            ['FL-06', 'Retail Boutique', 'Sophisticated blush tones and stylish retail photography.']
+        ].map(([code, title, description]) => ({
+            code,
+            title,
+            description,
+            image: `images/business/flyers/${code.replace('-', '')}.png`
+        }));
+
+        const grid = document.getElementById('design-grid');
+        const modal = document.getElementById('design-modal');
+
+        document.getElementById('design-count').textContent =
+            designs.length + ' designs';
+
+        designs.forEach((design, index) => {
+
+            grid.insertAdjacentHTML('beforeend', `
+
+                <article class="card">
+
+                    <button class="image-button"
+                            data-index="${index}"
+                            aria-label="Preview ${design.title}">
+
+                        <img src="${design.image}"
+                             alt="${design.title} flyer front and back"
+                             loading="lazy">
+
+                        <span class="zoom">+</span>
+
+                    </button>
+
+                    <div class="details">
+
+                        <div>
+                            <div class="code">${design.code}</div>
+
+                            <h2>${design.title}</h2>
+
+                            <p class="description">
+                                ${design.description}
+                            </p>
+                        </div>
+
+                        <button class="view" data-index="${index}">
+                            View Design ↗
+                        </button>
+
+                    </div>
+
+                </article>
+
+            `);
+
+        });
+
+        /* OPEN DESIGN POPUP */
+
+        grid.addEventListener('click', event => {
+
+            const button = event.target.closest('[data-index]');
+
+            if (!button) return;
+
+            const design = designs[Number(button.dataset.index)];
+
+            document.getElementById('modal-image').src = design.image;
+            document.getElementById('modal-image').alt = design.title;
+            document.getElementById('modal-code').textContent = design.code;
+            document.getElementById('modal-title').textContent = design.title;
+            document.getElementById('modal-description').textContent =
+                design.description;
+
+            modal.showModal();
+
+        });
+
+        document.querySelector('.close').addEventListener('click', () => {
+            modal.close();
+        });
+
+        modal.addEventListener('click', event => {
+            if (event.target === modal) {
+                modal.close();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
